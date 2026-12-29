@@ -213,12 +213,13 @@
         </div>
 
         <div class="filter-list" aria-label="Video categories">
+          <!-- cms:filters:start -->
           <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
             All
           </button>
 
           <button class="filter-button" type="button" data-filter="beauty-wellness" aria-pressed="false">
-            Beauty & Wellness
+            Beauty &amp; Wellness
           </button>
 
           <button class="filter-button" type="button" data-filter="running" aria-pressed="false">
@@ -232,9 +233,12 @@
           <button class="filter-button" type="button" data-filter="travel" aria-pressed="false">
             Travel
           </button>
+
+          <!-- cms:filters:end -->
         </div>
 
         <div class="video-grid">
+          <!-- cms:videos:start -->
           <article class="video-card" data-category="running">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
               data-poster="/images/video-posters/belt-running.webp" aria-label="Running belt essentials video">
@@ -255,14 +259,13 @@
 
             <div class="video-card__content">
               <h3>Cocobana</h3>
-              <p>Running & Hydration</p>
+              <p>Running &amp; Hydration</p>
             </div>
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
-              data-poster="/images/video-posters/invinciblesupps-orange-mango.webp"
-              aria-label="Invincible Supps orange mango supplement video">
+              data-poster="/images/video-posters/invinciblesupps-orange-mango.webp" aria-label="Invincible Supps orange mango supplement video">
               <source src="/videos/invinciblesupps-orange-mango.mp4" type="video/mp4" />
             </video>
 
@@ -334,7 +337,7 @@
 
           <article class="video-card" data-category="beauty-wellness">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
-              data-poster="/images/video-posters/morning-routine.webp" aria-label="">
+              data-poster="/images/video-posters/morning-routine.webp" aria-label="UOOA Clean Lash Line – Skincare Product Demo">
               <source src="/videos/morning-routine.mp4" type="video/mp4" />
             </video>
 
@@ -346,8 +349,7 @@
 
           <article class="video-card" data-category="product">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
-              data-poster="/images/video-posters/orahealth-antacid-melts.webp"
-              aria-label="OraHealth antacid melts product demonstration">
+              data-poster="/images/video-posters/orahealth-antacid-melts.webp" aria-label="OraHealth antacid melts product demonstration">
               <source src="/videos/orahealth-antacid-melts.mp4" type="video/mp4" />
             </video>
 
@@ -359,8 +361,7 @@
 
           <article class="video-card" data-category="product">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
-              data-poster="/images/video-posters/ordinary.webp"
-              aria-label="The Ordinary skincare">
+              data-poster="/images/video-posters/ordinary.webp" aria-label="The Ordinary skincare">
               <source src="/videos/ordinary.mp4" type="video/mp4" />
             </video>
 
@@ -372,8 +373,7 @@
 
           <article class="video-card" data-category="beauty-wellness">
             <video class="portfolio-video" controls muted loop playsinline preload="none"
-              data-poster="/images/video-posters/orzax.webp"
-              aria-label="Orzax Wellness Product Storytelling">
+              data-poster="/images/video-posters/orzax.webp" aria-label="Orzax Wellness Product Storytelling">
               <source src="/videos/orzax.mp4" type="video/mp4" />
             </video>
 
@@ -403,7 +403,7 @@
 
             <div class="video-card__content">
               <h3>Skratch Labs</h3>
-              <p>Running & Hydration</p>
+              <p>Running &amp; Hydration</p>
             </div>
           </article>
 
@@ -427,7 +427,7 @@
 
             <div class="video-card__content">
               <h3>Magnesium Body Gel</h3>
-              <p>Running & Recovery</p>
+              <p>Running &amp; Recovery</p>
             </div>
           </article>
 
@@ -466,6 +466,8 @@
               <p>Running Product Showcase</p>
             </div>
           </article>
+
+          <!-- cms:videos:end -->
         </div>
 
         <div class="video-load-more">
@@ -490,6 +492,7 @@
         </div>
 
         <div class="photo-grid">
+          <!-- cms:photos:start -->
           <figure class="photo-card photo-card--portrait">
             <button type="button" class="photo-card__trigger" data-lightbox-trigger>
               <img src="/images/product/clarins.webp"
@@ -561,6 +564,8 @@
                 sizes="(max-width: 900px) 50vw, 440px" alt="Lipstick" loading="lazy" decoding="async">
             </button>
           </figure>
+
+          <!-- cms:photos:end -->
         </div>
       </div>
     </section>

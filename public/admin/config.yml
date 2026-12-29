@@ -1,0 +1,125 @@
+# Decap CMS config: https://decapcms.org/docs/configuration-options/
+# Saving in /admin commits to main; Netlify then rebuilds and publishes (~1-2 min).
+
+backend:
+  name: github
+  repo: kholub1989/veramulintseva
+  # TEMPORARY for pre-merge testing: change back to `main` before merging.
+  branch: feature/cms
+  # Netlify site that holds the GitHub OAuth provider; lets login work from
+  # localhost and deploy previews too, not only from the live domain.
+  site_domain: www.veramulintseva.com
+  commit_messages:
+    update: "content: Update {{slug}} via CMS"
+    uploadMedia: "content: Upload {{path}} via CMS"
+    deleteMedia: "content: Delete {{path}} via CMS"
+
+# Local editing without login: run `npx decap-server` next to `npm run dev`
+local_backend: true
+
+site_url: https://www.veramulintseva.com
+display_url: https://www.veramulintseva.com
+logo_url: /images/vm-logo.webp
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: videos
+    label: Videos
+    files:
+      - name: videos
+        label: Videos
+        file: content/videos.json
+        format: json
+        description: The first 8 videos show on desktop before "Load More". Drag to reorder.
+        fields:
+          - label: Videos
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}} — {{fields.subtitle}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: string, required: false }
+              - label: Category
+                name: category
+                widget: relation
+                collection: categories
+                file: categories
+                search_fields: ["items.*.label"]
+                display_fields: ["items.*.label"]
+                value_field: "items.*.id"
+              # Custom widget (public/admin/js/compressed-video-widget.js): compresses the
+              # video in the browser and lets Vera pick the poster frame.
+              - label: Video
+                name: media
+                widget: compressed-video
+                hint: Choose the original video from your phone or computer. It's compressed automatically; keep this tab open until it's done.
+                # Not shown to Vera: tells Decap which folder each saved file goes to.
+                fields:
+                  - { label: Video file, name: video, widget: hidden, media_folder: /public/videos, public_folder: /videos }
+                  - { label: Poster, name: poster, widget: hidden, media_folder: /public/images/video-posters, public_folder: /images/video-posters }
+              - label: Screen reader description
+                name: ariaLabel
+                widget: string
+                required: false
+                hint: Optional. Leave empty to use "Title – Subtitle".
+
+  - name: photos
+    label: Photos
+    files:
+      - name: photos
+        label: Photos
+        file: content/photos.json
+        format: json
+        description: Drag to reorder.
+        fields:
+          - label: Photos
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.alt}}"
+            fields:
+              - label: Image description
+                name: alt
+                widget: string
+                hint: Describe the photo for people who can't see it, e.g. "Clarins Total Eye Lift".
+              - label: Shape
+                name: shape
+                widget: select
+                default: portrait
+                options:
+                  - { label: Portrait (tall), value: portrait }
+                  - { label: Square, value: square }
+              # Custom widget (public/admin/js/compressed-photo-widget.js): resizes the
+              # photo to full and small WebP files in the browser.
+              - label: Photo
+                name: media
+                widget: compressed-photo
+                hint: Choose the original photo. It's resized and converted automatically.
+                # Not shown to Vera: tells Decap which folder each saved file goes to.
+                fields:
+                  - { label: Image, name: image, widget: hidden, media_folder: /public/images/product, public_folder: /images/product }
+                  - { label: Small image, name: imageSm, widget: hidden, media_folder: /public/images/product, public_folder: /images/product }
+
+  - name: categories
+    label: Categories
+    files:
+      - name: categories
+        label: Video categories
+        file: content/categories.json
+        format: json
+        description: The filter buttons above the video grid, in this order ("All" is always first).
+        fields:
+          - label: Categories
+            name: items
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Name, name: label, widget: string, hint: 'Shown on the button, e.g. "Beauty & Wellness".' }
+              - label: ID
+                name: id
+                widget: string
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and dashes only, e.g. beauty-wellness']
+                hint: Short code used behind the scenes. Don't change it after videos use this category.

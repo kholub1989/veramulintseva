@@ -1,0 +1,194 @@
+{
+  "items": [
+    {
+      "title": "SPIbelt",
+      "subtitle": "Showcase",
+      "category": "running",
+      "ariaLabel": "Running belt essentials video",
+      "media": {
+        "video": "/videos/belt-running.mp4",
+        "poster": "/images/video-posters/belt-running.webp"
+      }
+    },
+    {
+      "title": "Cocobana",
+      "subtitle": "Running & Hydration",
+      "category": "running",
+      "ariaLabel": "Cocobana running hydration video",
+      "media": {
+        "video": "/videos/cocobana-running.mp4",
+        "poster": "/images/video-posters/cocobana-running.webp"
+      }
+    },
+    {
+      "title": "Invincible Supplements Orange Mango",
+      "subtitle": "Morning recovery",
+      "category": "beauty-wellness",
+      "ariaLabel": "Invincible Supps orange mango supplement video",
+      "media": {
+        "video": "/videos/invinciblesupps-orange-mango.mp4",
+        "poster": "/images/video-posters/invinciblesupps-orange-mango.webp"
+      }
+    },
+    {
+      "title": "Wintergreen",
+      "subtitle": "Magnesium Body Spray",
+      "category": "running",
+      "ariaLabel": "Magnesium body spray running video",
+      "media": {
+        "video": "/videos/magnesium-running.mp4",
+        "poster": "/images/video-posters/magnesium-running.webp"
+      }
+    },
+    {
+      "title": "Luxury Escapes 2",
+      "subtitle": "Travel Storytelling",
+      "category": "travel",
+      "ariaLabel": "Luxury Escapes 2 travel season reel",
+      "media": {
+        "video": "/videos/reel-luxury-escapes.mp4",
+        "poster": "/images/video-posters/reel-luxury-escapes.webp"
+      }
+    },
+    {
+      "title": "NAD+",
+      "subtitle": "Wellness Product Storytelling",
+      "category": "beauty-wellness",
+      "ariaLabel": "NAD+ supplement wellness video",
+      "media": {
+        "video": "/videos/nadplus-supplement.mp4",
+        "poster": "/images/video-posters/nadplus-supplement.webp"
+      }
+    },
+    {
+      "title": "Luxury Escapes",
+      "subtitle": "Travel Storytelling",
+      "category": "travel",
+      "ariaLabel": "Luxury Escapes travel storytelling video",
+      "media": {
+        "video": "/videos/luxury-escapes.mp4",
+        "poster": "/images/video-posters/luxury-escapes.webp"
+      }
+    },
+    {
+      "title": "Levi's",
+      "subtitle": "Product Detail Showcase",
+      "category": "product",
+      "ariaLabel": "Levi's Product Detail Showcase",
+      "media": {
+        "video": "/videos/levis.mp4",
+        "poster": "/images/video-posters/levis.webp"
+      }
+    },
+    {
+      "title": "UOOA Clean Lash Line",
+      "subtitle": "Skincare Product Demo",
+      "category": "beauty-wellness",
+      "ariaLabel": "",
+      "media": {
+        "video": "/videos/morning-routine.mp4",
+        "poster": "/images/video-posters/morning-routine.webp"
+      }
+    },
+    {
+      "title": "OraHealth",
+      "subtitle": "Product Demonstration",
+      "category": "product",
+      "ariaLabel": "OraHealth antacid melts product demonstration",
+      "media": {
+        "video": "/videos/orahealth-antacid-melts.mp4",
+        "poster": "/images/video-posters/orahealth-antacid-melts.webp"
+      }
+    },
+    {
+      "title": "The Ordinary",
+      "subtitle": "Macro Product Showcase",
+      "category": "product",
+      "ariaLabel": "The Ordinary skincare",
+      "media": {
+        "video": "/videos/ordinary.mp4",
+        "poster": "/images/video-posters/ordinary.webp"
+      }
+    },
+    {
+      "title": "Orzax",
+      "subtitle": "Wellness Product Storytelling",
+      "category": "beauty-wellness",
+      "ariaLabel": "Orzax Wellness Product Storytelling",
+      "media": {
+        "video": "/videos/orzax.mp4",
+        "poster": "/images/video-posters/orzax.webp"
+      }
+    },
+    {
+      "title": "The Hair Method",
+      "subtitle": "Haircare Routine",
+      "category": "beauty-wellness",
+      "ariaLabel": "Shower routine wellness video",
+      "media": {
+        "video": "/videos/shower-routine.mp4",
+        "poster": "/images/video-posters/shower-routine.webp"
+      }
+    },
+    {
+      "title": "Skratch Labs",
+      "subtitle": "Running & Hydration",
+      "category": "running",
+      "ariaLabel": "Skratch hydration running video",
+      "media": {
+        "video": "/videos/skratch.mp4",
+        "poster": "/images/video-posters/skratch.webp"
+      }
+    },
+    {
+      "title": "Super Snacks",
+      "subtitle": "Lifestyle Product Showcase",
+      "category": "running",
+      "ariaLabel": "Protein bar running video",
+      "media": {
+        "video": "/videos/protein-bar.mp4",
+        "poster": "/images/video-posters/protein-bar.webp"
+      }
+    },
+    {
+      "title": "Magnesium Body Gel",
+      "subtitle": "Running & Recovery",
+      "category": "running",
+      "ariaLabel": "Magnezia gel running video",
+      "media": {
+        "video": "/videos/magnezia-gel.mp4",
+        "poster": "/images/video-posters/magnezia-gel.webp"
+      }
+    },
+    {
+      "title": "Purity Products",
+      "subtitle": "Supplement Routine",
+      "category": "beauty-wellness",
+      "ariaLabel": "Super Pill supplement product video",
+      "media": {
+        "video": "/videos/super-pill.mp4",
+        "poster": "/images/video-posters/super-pill.webp"
+      }
+    },
+    {
+      "title": "Tensi by inyoe",
+      "subtitle": "Skincare Product Demo",
+      "category": "beauty-wellness",
+      "ariaLabel": "Tensi cream skincare product video",
+      "media": {
+        "video": "/videos/tensi-cream.mp4",
+        "poster": "/images/video-posters/tensi-cream.webp"
+      }
+    },
+    {
+      "title": "Wigwam",
+      "subtitle": "Running Product Showcase",
+      "category": "running",
+      "ariaLabel": "Wigwam running product campaign",
+      "media": {
+        "video": "/videos/wigwam.mp4",
+        "poster": "/images/video-posters/wigwam.webp"
+      }
+    }
+  ]
+}

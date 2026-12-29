@@ -1,0 +1,5 @@
+# `npm run build` (not `vite build`) so the "prebuild" script writes the CMS
+# content (content/*.json) into index.html before every deploy.
+[build]
+  command = "npm run build"
+  publish = "dist"

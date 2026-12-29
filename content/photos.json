@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "alt": "Clarins Total Eye Lift",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/clarins.webp",
+        "width": 1200,
+        "imageSm": "/images/product/clarins-sm.webp",
+        "widthSm": 600
+      }
+    },
+    {
+      "alt": "Murad skincare",
+      "shape": "square",
+      "media": {
+        "image": "/images/product/murad.webp",
+        "width": 900,
+        "imageSm": "/images/product/murad-sm.webp",
+        "widthSm": 450
+      }
+    },
+    {
+      "alt": "Nogu bracelet",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/nogu.webp",
+        "width": 900,
+        "imageSm": "/images/product/nogu-sm.webp",
+        "widthSm": 450
+      }
+    },
+    {
+      "alt": "Shiseido skincare",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/shiseido.webp",
+        "width": 1200,
+        "imageSm": "/images/product/shiseido-sm.webp",
+        "widthSm": 600
+      }
+    },
+    {
+      "alt": "Wigwam socks",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/wigwam.webp",
+        "width": 900,
+        "imageSm": "/images/product/wigwam-sm.webp",
+        "widthSm": 450
+      }
+    },
+    {
+      "alt": "Winter running",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/wigwam2.webp",
+        "width": 670,
+        "imageSm": "/images/product/wigwam2-sm.webp",
+        "widthSm": 335
+      }
+    },
+    {
+      "alt": "Skratch hydration",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/skratch.webp",
+        "width": 900,
+        "imageSm": "/images/product/skratch-sm.webp",
+        "widthSm": 450
+      }
+    },
+    {
+      "alt": "Running lifestyle",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/wigwam3.webp",
+        "width": 900,
+        "imageSm": "/images/product/wigwam3-sm.webp",
+        "widthSm": 450
+      }
+    },
+    {
+      "alt": "Lipstick",
+      "shape": "portrait",
+      "media": {
+        "image": "/images/product/lipstick.webp",
+        "width": 900,
+        "imageSm": "/images/product/lipstick-sm.webp",
+        "widthSm": 450
+      }
+    }
+  ]
+}

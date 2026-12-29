@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "beauty-wellness",
+      "label": "Beauty & Wellness"
+    },
+    {
+      "id": "running",
+      "label": "Running"
+    },
+    {
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "id": "travel",
+      "label": "Travel"
+    }
+  ]
+}
