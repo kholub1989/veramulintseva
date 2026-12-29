@@ -4,8 +4,7 @@
 backend:
   name: github
   repo: kholub1989/veramulintseva
-  # TEMPORARY for pre-merge testing: change back to `main` before merging.
-  branch: feature/cms
+  branch: main
   # Netlify site that holds the GitHub OAuth provider; lets login work from
   # localhost and deploy previews too, not only from the live domain.
   site_domain: www.veramulintseva.com
