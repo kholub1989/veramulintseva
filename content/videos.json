@@ -1,14 +1,6 @@
 {
   "items": [
     {
-      "media": {
-        "video": "/videos/test-raw-video.mp4",
-        "poster": "/images/video-posters/test-raw-video.webp"
-      },
-      "title": "CMS Test Video",
-      "category": "running"
-    },
-    {
       "title": "SPIbelt",
       "subtitle": "Showcase",
       "category": "running",
