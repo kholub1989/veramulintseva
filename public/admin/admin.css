@@ -1,13 +1,199 @@
-/* Styles for the custom CMS upload widgets (editor and preview). */
+/*
+ * CMS theme and upload widget styles (editor and preview).
+ * Colors and fonts mirror the tokens in src/css/styles.css: /admin is served
+ * from public/ without the Vite bundle, so it can't import them. Keep in sync.
+ */
 
 :root {
-  --cms-accent: #3a69c7;
-  --cms-accent-hover: #2f58aa;
-  --cms-muted: #5f6b7a;
-  --cms-error: #c0392b;
-  --cms-success: #1e7d4f;
-  --cms-radius: 5px;
+  --color-background: #f8f5f1;
+  --color-surface: #ffffff;
+  --color-warm: #eee2d6;
+  --color-text: #25211f;
+  --color-text-accent: #825743;
+  --color-muted: #68605a;
+  --color-border: rgba(37, 33, 31, 0.14);
+  --color-accent: #956751;
+
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  --radius-small: 6px;
+  --radius-medium: 14px;
+  --transition: 180ms ease;
+
+  --cms-accent: var(--color-text);
+  --cms-accent-hover: var(--color-text-accent);
+  --cms-muted: var(--color-muted);
+  --cms-error: #b3261e;
+  --cms-success: #2f6b45;
+  --cms-radius: 100px;
 }
+
+/* THEME
+ * Decap styles its UI with Emotion, whose class names end in a stable label
+ * (e.g. "css-1ab2c3-AppHeader"). These rules match those labels; the `body`
+ * prefix out-ranks Emotion's single-class rules without !important. */
+
+/* `html body` beats Decap's own global body rule, which loads later */
+html body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+body [class*="-AppHeader-"],
+body [class*="-ToolbarContainer"] {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+body [class*="-EditorContainer"],
+body [class*="-ControlPaneContainer"] {
+  background: var(--color-background);
+}
+
+body [class*="-AppHeaderNavLink"],
+body [class*="-AppHeaderButton"],
+body [class*="-AppHeaderSiteLink"] {
+  color: var(--color-muted);
+}
+
+body [class*="-AppHeaderNavLink"]:hover,
+body [class*="-AppHeaderNavLink"].header-link-active,
+body [class*="-AppHeaderButton"]:hover,
+body [class*="-AppHeaderSiteLink"]:hover {
+  color: var(--color-text-accent);
+}
+
+body [class*="-AppHeader-"] [class*="-AppHeaderNavLink"] [class*="-IconWrapper"],
+body [class*="-AppHeader-"] [class*="-AppHeaderButton"] [class*="-IconWrapper"] {
+  color: inherit;
+}
+
+/* Hide the "Media" library tab: the upload widgets save to their own folders,
+ * so the library only shows the unused default folder. */
+body [class*="-AppHeaderNavList"] > li:has(> button) {
+  display: none;
+}
+
+/* Cards: sidebar, collection header, entry cards, split editor */
+body [class*="-card-card"] {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  box-shadow: none;
+}
+
+body [class*="-SidebarHeading"],
+body [class*="-CollectionTopHeading"] {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+body [class*="-SearchInput"] {
+  background: var(--color-background);
+}
+
+body [class*="-SidebarNavLink"]:hover,
+body [class*="-SidebarNavLink"].sidebar-active {
+  border-left-color: var(--color-accent);
+  background: var(--color-warm);
+  color: var(--color-text-accent);
+}
+
+body [class*="-ViewControlsButton"],
+body [class*="-ListCardLink"]:hover {
+  color: var(--color-text-accent);
+}
+
+/* Publish button and its dropdown menu */
+body [class*="-PublishButton"],
+body [class*="-PublishedButton"] {
+  border-radius: 100px;
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+body [class*="-PublishedButton"] {
+  background: var(--color-warm);
+  color: var(--color-text-accent);
+}
+
+body [class*="-BackStatusUnchanged"] {
+  color: var(--cms-success);
+}
+
+body [class*="-BackStatusChanged"] {
+  color: var(--cms-error);
+}
+
+/* Fields: label badge, borders and focus state */
+body [class*="-FieldLabel"] {
+  border-radius: var(--radius-small) var(--radius-small) 0 0;
+  background: var(--color-warm);
+  color: var(--color-text-accent);
+}
+
+/* Only the innermost focused field, not every list or object around it */
+body
+  [class*="-ControlContainer"]:focus-within:not(
+    :has([class*="-ControlContainer"]:focus-within)
+  )
+  [class*="-FieldLabel"] {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+body [class*="-ControlContainer"] input,
+body [class*="-ControlContainer"] textarea,
+body [class*="-ControlContainer"] .cms-upload {
+  border-color: var(--color-warm);
+}
+
+body [class*="-ControlContainer"] input:focus,
+body [class*="-ControlContainer"] textarea:focus {
+  border-color: var(--color-text);
+}
+
+/* List widget: item headers and "Add" button */
+body [class*="-TopBarContainer"],
+body [class*="-StyledListItemTopBar"],
+body [class*="-NestedObjectLabel"] {
+  background: var(--color-warm);
+}
+
+body [class*="-AddButton"] {
+  border-radius: 100px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+body [class*="-EditorToggle"],
+body [class*="-PreviewButtonContainer"],
+body [class*="-PreviewButtonContainer"] a {
+  color: var(--color-text-accent);
+}
+
+/* Login screen */
+body [class*="-StyledAuthenticationPage"] {
+  background: var(--color-background);
+}
+
+body [class*="-LoginButton"] {
+  border-radius: 100px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  box-shadow: none;
+}
+
+body [class*="-LoginButton"]:hover {
+  background: var(--color-text-accent);
+}
+
+/* WIDGETS */
 
 .cms-upload {
   display: grid;
@@ -35,7 +221,7 @@
   max-inline-size: 100%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
-  border-radius: var(--cms-radius);
+  border-radius: var(--radius-small);
   background: #000;
 }
 
@@ -61,13 +247,18 @@
   border: 1px solid var(--cms-accent);
   border-radius: var(--cms-radius);
   background: var(--cms-accent);
-  color: #fff;
+  color: var(--color-surface);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
 }
 
 .cms-upload__button:hover {
+  border-color: var(--cms-accent-hover);
   background: var(--cms-accent-hover);
 }
 
@@ -83,7 +274,8 @@
 }
 
 .cms-upload__button--secondary:hover {
-  background: rgb(58 105 199 / 0.08);
+  background: var(--color-warm);
+  color: var(--color-text-accent);
 }
 
 .cms-upload__button:disabled,
@@ -98,10 +290,12 @@
 
 .cms-upload__slider {
   inline-size: min(100%, 320px);
+  accent-color: var(--color-accent);
 }
 
 .cms-upload__progress progress {
   inline-size: min(100%, 320px);
+  accent-color: var(--color-accent);
 }
 
 .cms-upload__status {
