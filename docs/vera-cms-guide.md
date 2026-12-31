@@ -44,6 +44,8 @@ On computers the first **8 videos** show before the "Load More" button, and on p
    - **ID**: a short lowercase code, e.g. *fashion*. Don't change the ID later.
 3. Publish. The category now appears in the video **Category** list.
 
+With up to 8 categories, visitors see a row of buttons. From the 9th category on, the website shows one dropdown menu instead. This happens by itself.
+
 ## If something goes wrong
 
 - **"Couldn't compress this video"**: try Chrome, or export the video from your phone as MP4.

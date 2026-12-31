@@ -15,6 +15,9 @@ const PHOTO_SIZES = '(max-width: 900px) 50vw, 440px';
 const PHOTO_SHAPES = ['portrait', 'square'];
 const DEFAULT_PHOTO_SHAPE = 'portrait';
 
+/** Above this many categories, the filter pills become one dropdown. */
+const MAX_FILTER_PILLS = 8;
+
 const INDENT = {
   item: '          ',
   child: '            ',
@@ -83,7 +86,7 @@ const warnSkipped = (kind, index, reason) => {
  * @param {{ id: string, label: string }[]} categories
  * @returns {string} The "All" button followed by one button per category.
  */
-const renderFilters = (categories) => {
+const renderFilterPills = (categories) => {
   const renderButton = (id, label, isActive) => {
     return [
       `${INDENT.item}<button class="filter-button${isActive ? ' is-active' : ''}" type="button" data-filter="${escapeHtml(id)}" aria-pressed="${isActive}">`,
@@ -92,18 +95,50 @@ const renderFilters = (categories) => {
     ].join('\n');
   };
 
-  const buttons = categories
-    .filter((category, index) => {
-      if (isFilled(category?.id) && isFilled(category?.label)) {
-        return true;
-      }
-
-      warnSkipped('category', index, 'missing id or label');
-      return false;
-    })
-    .map((category) => renderButton(category.id, category.label, false));
+  const buttons = categories.map((category) =>
+    renderButton(category.id, category.label, false),
+  );
 
   return [renderButton('all', 'All', true), ...buttons].join('\n\n');
+};
+
+/**
+ * `autocomplete="off"` stops Firefox restoring the previous choice on reload,
+ * when the grid itself starts again from "All".
+ *
+ * @param {{ id: string, label: string }[]} categories
+ * @returns {string} A dropdown with "All categories" and one option per category.
+ */
+const renderFilterDropdown = (categories) => {
+  const options = [{ id: 'all', label: 'All categories' }, ...categories].map(
+    ({ id, label }) =>
+      `${INDENT.child}<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`,
+  );
+
+  return [
+    `${INDENT.item}<select class="filter-select" name="video-category" aria-label="Video category" autocomplete="off" data-filter-select>`,
+    ...options,
+    `${INDENT.item}</select>`,
+  ].join('\n');
+};
+
+/**
+ * @param {{ id: string, label: string }[]} categories
+ * @returns {string} Pills for a few categories, a dropdown for many.
+ */
+const renderFilters = (categories) => {
+  const validCategories = categories.filter((category, index) => {
+    if (isFilled(category?.id) && isFilled(category?.label)) {
+      return true;
+    }
+
+    warnSkipped('category', index, 'missing id or label');
+    return false;
+  });
+
+  return validCategories.length > MAX_FILTER_PILLS
+    ? renderFilterDropdown(validCategories)
+    : renderFilterPills(validCategories);
 };
 
 /**

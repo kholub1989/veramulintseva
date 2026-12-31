@@ -181,7 +181,9 @@ document.addEventListener('keydown', (event) => {
 });
 
 // Video filtering and pagination
+// The build renders either pills or a dropdown, depending on category count
 const filterButtons = [...document.querySelectorAll('.filter-button')];
+const filterSelect = document.querySelector('[data-filter-select]');
 const videoCards = [...document.querySelectorAll('.video-card')];
 const loadMoreButton = document.querySelector('[data-load-more-videos]');
 
@@ -307,11 +309,20 @@ const updateVideoGrid = (preloadNewlyShown = false) => {
   }
 };
 
+/**
+ * Shows one category from its first page of videos.
+ *
+ * @param {string} [category] - Category id, or `all`.
+ * @returns {void}
+ */
+const setActiveCategory = (category = 'all') => {
+  activeCategory = category;
+  visibleVideoCount = getInitialVisibleCount();
+  updateVideoGrid(true);
+};
+
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
-    activeCategory = button.dataset.filter ?? 'all';
-    visibleVideoCount = getInitialVisibleCount();
-
     filterButtons.forEach((currentButton) => {
       const isActive = currentButton === button;
 
@@ -322,8 +333,12 @@ filterButtons.forEach((button) => {
       );
     });
 
-    updateVideoGrid(true);
+    setActiveCategory(button.dataset.filter);
   });
+});
+
+filterSelect?.addEventListener('change', () => {
+  setActiveCategory(filterSelect.value);
 });
 
 loadMoreButton?.addEventListener('click', () => {
