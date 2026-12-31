@@ -302,17 +302,9 @@ const updateVideoGrid = (preloadNewlyShown = false) => {
   loadMoreButton.disabled = !hasMoreVideos;
   loadMoreButton.classList.toggle('is-disabled', !hasMoreVideos);
 
-  if (hasMoreVideos) {
-    const remainingVideos = matchingCards.length - visibleVideoCount;
-    const nextVideoCount = Math.min(
-      getVideosPerLoad(),
-      remainingVideos,
-    );
-
-    loadMoreButton.textContent = `Load ${nextVideoCount} More`;
-  } else {
-    loadMoreButton.textContent = 'All Videos Loaded';
-  }
+  loadMoreButton.textContent = hasMoreVideos
+    ? 'Load More'
+    : 'All Videos Loaded';
 };
 
 /**
