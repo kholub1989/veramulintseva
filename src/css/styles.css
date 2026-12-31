@@ -461,7 +461,7 @@ h3 {
   transform: translateY(-8px);
 }
 
-.video-card--enter {
+.card--enter {
   animation: card-fade-in 500ms ease both;
 }
 
@@ -510,18 +510,22 @@ h3 {
   font-size: .9rem;
 }
 
-.video-load-more {
+.load-more {
   display: flex;
   justify-content: center;
   margin-top: 2.5rem;
 }
 
-/* .video-load-more .button {
+.load-more[hidden] {
+  display: none;
+}
+
+/* .load-more .button {
   min-width: 220px;
 } */
 
-.video-load-more .button:disabled,
-.video-load-more .button.is-disabled {
+.load-more .button:disabled,
+.load-more .button.is-disabled {
   cursor: default;
   opacity: 0.65;
   pointer-events: none;
@@ -1411,7 +1415,7 @@ h3 {
     transition: none;
   }
 
-  .video-card--enter {
+  .card--enter {
     animation: none;
   }
 

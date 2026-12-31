@@ -27,6 +27,8 @@ Your website updates about **1–2 minutes** later.
 4. Click **Choose photo**. It's resized automatically.
 5. Click **Publish → Publish now**.
 
+The first **9 photos** show on the page, and the rest appear behind a "Load More" button. Keep your best 9 at the top of the list.
+
 ## Change the order or remove something
 
 - **Reorder:** drag an item by its handle (the **=** on top of each item). Items at the top show first.

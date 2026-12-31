@@ -133,15 +133,21 @@ const isLightboxOpen = () => {
 };
 
 /**
+ * Steps through the photos currently shown in the grid, skipping the ones
+ * still behind "Load More".
+ *
  * @param {number} delta
  * @returns {void}
  */
 const showRelativeLightboxImage = (delta) => {
-  const nextIndex =
-    (lightboxIndex + delta + lightboxEntries.length) %
-    lightboxEntries.length;
+  const shownIndexes = [...lightboxTriggers.keys()].filter((index) => {
+    return !lightboxTriggers[index].closest('.photo-card')?.hidden;
+  });
+  const position = shownIndexes.indexOf(lightboxIndex);
+  const nextPosition =
+    (position + delta + shownIndexes.length) % shownIndexes.length;
 
-  renderLightboxImage(nextIndex);
+  renderLightboxImage(shownIndexes[nextPosition]);
 };
 
 lightboxTriggers.forEach((trigger, index) => {
@@ -341,6 +347,21 @@ filterSelect?.addEventListener('change', () => {
   setActiveCategory(filterSelect.value);
 });
 
+/**
+ * Fades in a card revealed by a "Load More" button.
+ *
+ * @param {HTMLElement} card
+ * @returns {void}
+ */
+const animateCardEntrance = (card) => {
+  card.classList.add('card--enter');
+  card.addEventListener(
+    'animationend',
+    () => card.classList.remove('card--enter'),
+    { once: true },
+  );
+};
+
 loadMoreButton?.addEventListener('click', () => {
   const matchingCards = getMatchingVideoCards();
   const previousVisibleCount = visibleVideoCount;
@@ -350,14 +371,7 @@ loadMoreButton?.addEventListener('click', () => {
 
   matchingCards
     .slice(previousVisibleCount, visibleVideoCount)
-    .forEach((card) => {
-      card.classList.add('video-card--enter');
-      card.addEventListener(
-        'animationend',
-        () => card.classList.remove('video-card--enter'),
-        { once: true },
-      );
-    });
+    .forEach(animateCardEntrance);
 });
 
 /**
@@ -376,6 +390,68 @@ desktopMediaQuery.addEventListener(
   'change',
   handleViewportChange,
 );
+
+// Photo pagination
+const photoCards = [...document.querySelectorAll('.photo-card')];
+const photoLoadMore = document.querySelector('[data-photo-load-more]');
+const photoLoadMoreButton = photoLoadMore?.querySelector('button');
+
+const PHOTOS_INITIAL_VISIBLE = 9;
+const PHOTOS_PER_LOAD_DESKTOP = 6;
+const PHOTOS_PER_LOAD_TABLET_MOBILE = 4;
+
+let visiblePhotoCount = PHOTOS_INITIAL_VISIBLE;
+
+/**
+ * @returns {number} How many photos the next "Load More" click reveals.
+ */
+const getNextPhotoCount = () => {
+  const photosPerLoad = desktopMediaQuery.matches
+    ? PHOTOS_PER_LOAD_DESKTOP
+    : PHOTOS_PER_LOAD_TABLET_MOBILE;
+
+  return Math.min(photosPerLoad, photoCards.length - visiblePhotoCount);
+};
+
+/**
+ * Shows photos up to the current limit and updates the "Load More" button,
+ * which stays hidden when every photo fits in the first view.
+ *
+ * @returns {void}
+ */
+const updatePhotoGrid = () => {
+  if (!photoLoadMore || !photoLoadMoreButton) {
+    return;
+  }
+
+  photoCards.forEach((card, index) => {
+    card.hidden = index >= visiblePhotoCount;
+  });
+
+  const hasMorePhotos = visiblePhotoCount < photoCards.length;
+
+  photoLoadMore.hidden = photoCards.length <= PHOTOS_INITIAL_VISIBLE;
+  photoLoadMoreButton.disabled = !hasMorePhotos;
+  photoLoadMoreButton.textContent = hasMorePhotos
+    ? 'Load More'
+    : 'All Photos Loaded';
+};
+
+photoLoadMoreButton?.addEventListener('click', () => {
+  const previousVisibleCount = visiblePhotoCount;
+
+  visiblePhotoCount += getNextPhotoCount();
+  updatePhotoGrid();
+
+  const newCards = photoCards.slice(previousVisibleCount, visiblePhotoCount);
+
+  newCards.forEach(animateCardEntrance);
+
+  // Keeps keyboard users in place: the button is disabled after the last batch
+  newCards[0]
+    ?.querySelector('.photo-card__trigger')
+    ?.focus({ preventScroll: true });
+});
 
 // Video loading and viewport playback
 const portfolioVideos = document.querySelectorAll(
@@ -433,6 +509,7 @@ portfolioVideos.forEach((video) => {
 });
 
 updateVideoGrid();
+updatePhotoGrid();
 
 // Scroll-reveal animation
 const revealObserver = new IntersectionObserver(
