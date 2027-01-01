@@ -1,56 +1,75 @@
 import './css/styles.css';
 import emailjs from '@emailjs/browser';
 
-// Mobile navigation
-const navigationToggle = document.querySelector('.navigation-toggle');
+const reducedMotionQuery = window.matchMedia(
+  '(prefers-reduced-motion: reduce)',
+);
+
+// Mobile navigation (opening, Esc and click-outside are native popover behavior)
 const navigation = document.querySelector('.navigation');
-const navigationIconMenu = navigationToggle?.querySelector('.icon-menu');
-const navigationIconClose = navigationToggle?.querySelector('.icon-close');
-
-/**
- * Syncs the mobile navigation's open/closed state across the toggle button
- * (aria attributes, icon swap) and the navigation panel itself.
- *
- * @param {boolean} isOpen
- * @returns {void}
- */
-const setNavigationState = (isOpen) => {
-  navigationToggle?.setAttribute('aria-expanded', String(isOpen));
-  navigation?.classList.toggle('is-open', isOpen);
-
-  if (!navigationToggle || !navigationIconMenu || !navigationIconClose) {
-    return;
-  }
-
-  navigationToggle.setAttribute(
-    'aria-label',
-    isOpen ? 'Close navigation' : 'Open navigation',
-  );
-
-  navigationIconMenu.toggleAttribute('hidden', isOpen);
-  navigationIconClose.toggleAttribute('hidden', !isOpen);
-};
+const navigationLinks = [
+  ...(navigation?.querySelectorAll('.navigation-link') ?? []),
+];
 
 /**
  * @returns {void}
  */
 const closeNavigation = () => {
-  setNavigationState(false);
+  if (navigation?.matches(':popover-open')) {
+    navigation.hidePopover();
+  }
 };
 
-navigationToggle?.addEventListener('click', () => {
-  const isExpanded =
-    navigationToggle.getAttribute('aria-expanded') === 'true';
-
-  setNavigationState(!isExpanded);
-});
-
 navigation?.addEventListener('click', (event) => {
-  const navigationLink = event.target.closest('a');
-
-  if (navigationLink) {
+  if (event.target.closest('a')) {
     closeNavigation();
   }
+});
+
+// Above this width the same links show inline in the header
+window
+  .matchMedia('(min-width: 681px)')
+  .addEventListener('change', closeNavigation);
+
+// Current section in the navigation
+const sectionLinks = new Map();
+
+/**
+ * Marks one navigation link as the section being read.
+ *
+ * @param {HTMLElement|undefined} currentLink
+ * @returns {void}
+ */
+const setCurrentLink = (currentLink) => {
+  navigationLinks.forEach((link) => {
+    if (link === currentLink) {
+      link.setAttribute('aria-current', 'true');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+};
+
+// The root margin leaves a line across the middle of the screen: whichever
+// section crosses it is current.
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach((entry) => setCurrentLink(sectionLinks.get(entry.target)));
+  },
+  { rootMargin: '-50% 0px -50% 0px' },
+);
+
+// Sections without their own link (photos, FAQ...) belong to the one above
+let sectionLink = navigationLinks[0];
+
+document.querySelectorAll('main > section').forEach((section) => {
+  sectionLink =
+    navigationLinks.find((link) => link.hash === `#${section.id}`) ??
+    sectionLink;
+  sectionLinks.set(section, sectionLink);
+  sectionObserver.observe(section);
 });
 
 // Photo grid lightbox
@@ -65,9 +84,6 @@ const lightboxEntries = lightboxTriggers.map((trigger) => {
 
 const lightbox = document.querySelector('#photo-lightbox');
 const lightboxImage = lightbox?.querySelector('.lightbox__image');
-const lightboxCloseButtons = [
-  ...(lightbox?.querySelectorAll('[data-lightbox-close]') ?? []),
-];
 const lightboxPrevButton = lightbox?.querySelector(
   '[data-lightbox-prev]',
 );
@@ -76,7 +92,6 @@ const lightboxNextButton = lightbox?.querySelector(
 );
 
 let lightboxIndex = 0;
-let lightboxTrigger = null;
 
 /**
  * @param {number} index
@@ -92,44 +107,6 @@ const renderLightboxImage = (index) => {
   lightboxIndex = index;
   lightboxImage.src = entry.src;
   lightboxImage.alt = entry.alt;
-};
-
-/**
- * @param {number} index
- * @returns {void}
- */
-const openLightbox = (index) => {
-  if (!lightbox) {
-    return;
-  }
-
-  lightboxTrigger = document.activeElement;
-  renderLightboxImage(index);
-  lightbox.classList.add('is-open');
-  lightbox.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  lightboxCloseButtons[0]?.focus();
-};
-
-/**
- * @returns {void}
- */
-const closeLightbox = () => {
-  if (!lightbox) {
-    return;
-  }
-
-  lightbox.classList.remove('is-open');
-  lightbox.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  lightboxTrigger?.focus();
-};
-
-/**
- * @returns {boolean}
- */
-const isLightboxOpen = () => {
-  return Boolean(lightbox?.classList.contains('is-open'));
 };
 
 /**
@@ -152,13 +129,23 @@ const showRelativeLightboxImage = (delta) => {
 
 lightboxTriggers.forEach((trigger, index) => {
   trigger.addEventListener('click', () => {
-    openLightbox(index);
+    renderLightboxImage(index);
+    lightbox?.showModal();
   });
 });
 
-lightboxCloseButtons.forEach((button) => {
-  button.addEventListener('click', closeLightbox);
-});
+// Safari has no `closedby` yet, so close on backdrop clicks by hand there
+if (lightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+  lightbox.addEventListener('click', ({ target, clientX, clientY }) => {
+    const { left, right, top, bottom } = lightbox.getBoundingClientRect();
+    const isInside =
+      clientX >= left && clientX <= right && clientY >= top && clientY <= bottom;
+
+    if (target === lightbox && !isInside) {
+      lightbox.close();
+    }
+  });
+}
 
 lightboxPrevButton?.addEventListener('click', () => {
   showRelativeLightboxImage(-1);
@@ -169,19 +156,15 @@ lightboxNextButton?.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    closeNavigation();
-
-    if (isLightboxOpen()) {
-      closeLightbox();
-    }
+  if (!lightbox?.open) {
+    return;
   }
 
-  if (isLightboxOpen() && event.key === 'ArrowLeft') {
+  if (event.key === 'ArrowLeft') {
     showRelativeLightboxImage(-1);
   }
 
-  if (isLightboxOpen() && event.key === 'ArrowRight') {
+  if (event.key === 'ArrowRight') {
     showRelativeLightboxImage(1);
   }
 });
@@ -457,7 +440,11 @@ const videoObserver = new IntersectionObserver(
       const card = video.closest('.video-card');
       const isVisibleCard = card && !card.hidden;
 
-      if (entry.isIntersecting && isVisibleCard) {
+      if (
+        entry.isIntersecting &&
+        isVisibleCard &&
+        !reducedMotionQuery.matches
+      ) {
         video.play().catch(() => {
           // Muted autoplay can still be blocked by browser settings.
         });
@@ -500,8 +487,27 @@ portfolioVideos.forEach((video) => {
   preloadObserver.observe(video);
 });
 
+reducedMotionQuery.addEventListener('change', ({ matches }) => {
+  if (matches) {
+    portfolioVideos.forEach((video) => video.pause());
+  }
+});
+
 updateVideoGrid();
 updatePhotoGrid();
+
+// Brand carousel pause control
+const brandCarousel = document.querySelector('.brand-carousel');
+const carouselToggle = document.querySelector('[data-carousel-toggle]');
+
+carouselToggle?.addEventListener('click', () => {
+  const isPaused = brandCarousel?.classList.toggle('is-paused');
+
+  carouselToggle.setAttribute(
+    'aria-label',
+    isPaused ? 'Play brand logos' : 'Pause brand logos',
+  );
+});
 
 // Scroll-reveal animation
 const revealObserver = new IntersectionObserver(
@@ -525,57 +531,30 @@ document.querySelectorAll('.reveal').forEach((element) => {
   revealObserver.observe(element);
 });
 
-// FAQ open/close animation
-const prefersReducedMotion = window.matchMedia(
-  '(prefers-reduced-motion: reduce)',
-).matches;
+// FAQ closing animation. CSS animates the answer, but Safari removes it as soon
+// as `open` is gone, so keep it open until the collapse has finished.
+// Matches the `::details-content` transition in styles.css, which fires no
+// `transitionend` event to wait for.
+const FAQ_CLOSE_DURATION_MS = 350;
 
 document.querySelectorAll('.faq__list details').forEach((details) => {
-  const summary = details.querySelector('summary');
-  const answerWrapper = details.querySelector('.faq__answer');
+  let closeTimer;
 
-  if (!summary || !answerWrapper) {
-    return;
-  }
-
-  summary.addEventListener('click', (event) => {
-    if (!details.open || prefersReducedMotion) {
+  details.querySelector('summary')?.addEventListener('click', (event) => {
+    if (!details.open || reducedMotionQuery.matches) {
       return;
     }
 
-    // Closing: let the collapse transition play before the browser
-    // hides the content, instead of it vanishing (and the rest of the
-    // page jumping) instantly.
     event.preventDefault();
-    answerWrapper.classList.remove('is-open');
-    answerWrapper.addEventListener(
-      'transitionend',
-      () => {
+    clearTimeout(closeTimer);
+
+    // Toggled, so a second click while closing opens it again
+    if (details.classList.toggle('is-closing')) {
+      closeTimer = setTimeout(() => {
         details.open = false;
-      },
-      { once: true },
-    );
-  });
-
-  details.addEventListener('toggle', () => {
-    if (!details.open) {
-      return;
+        details.classList.remove('is-closing');
+      }, FAQ_CLOSE_DURATION_MS);
     }
-
-    if (prefersReducedMotion) {
-      answerWrapper.classList.add('is-open');
-      return;
-    }
-
-    // Opening: the content just became rendered (collapsed, per the
-    // default CSS state). Wait a couple of frames so that collapsed
-    // state actually paints before expanding — otherwise there's
-    // nothing for the transition to animate from.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        answerWrapper.classList.add('is-open');
-      });
-    });
   });
 });
 
@@ -595,9 +574,6 @@ const EMAILJS_SERVICE_ID = 'service_0hjj12p';
 const EMAILJS_TEMPLATE_ID = 'template_cvhwwqh';
 const EMAILJS_PUBLIC_KEY = 'CQkkwIb2nnw4RgLI1';
 
-const CONTACT_MESSAGE_MIN_LENGTH = 2;
-const CONTACT_MESSAGE_MAX_LENGTH = 2000;
-
 emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
 const contactForm = document.querySelector('#contact-form');
@@ -608,90 +584,77 @@ const contactFormSubmit = contactForm?.querySelector(
   '.contact-form__submit',
 );
 
+const contactFormFields = [
+  ...(contactForm?.querySelectorAll('[data-error]') ?? []),
+];
+
 /**
- * Shows the contact form's status message with a fade-in, or fades out and
- * removes the current one from the layout when called with an empty message.
+ * Shows the contact form's status message, or collapses it when empty.
  *
  * @param {string} message
- * @param {boolean} isError
+ * @param {boolean} [isError]
  * @returns {void}
  */
-const setContactFormStatus = (message, isError) => {
+const setContactFormStatus = (message, isError = false) => {
   if (!contactFormStatus) {
-    return;
-  }
-
-  if (!message) {
-    contactFormStatus.classList.remove('is-visible');
-    contactFormStatus.addEventListener(
-      'transitionend',
-      () => {
-        if (!contactFormStatus.classList.contains('is-visible')) {
-          contactFormStatus.hidden = true;
-        }
-      },
-      { once: true },
-    );
     return;
   }
 
   contactFormStatus.textContent = message;
   contactFormStatus.classList.toggle('is-error', isError);
-  contactFormStatus.hidden = false;
-
-  // Wait a frame so the hidden state actually paints before fading in,
-  // otherwise there's nothing for the transition to animate from.
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      contactFormStatus.classList.add('is-visible');
-    });
-  });
+  contactFormStatus.classList.toggle('is-visible', Boolean(message));
 };
 
 /**
- * Validates the contact form's fields, surfacing a clear message in the
- * status region rather than relying on browser-default validation alone.
+ * Tells screen readers about the error that CSS shows with `:user-invalid`.
+ * The message is linked only while visible, because `aria-describedby` reads
+ * hidden text too.
  *
- * @param {HTMLFormElement} form
- * @returns {string|null} An error message, or null if the form is valid.
+ * @param {HTMLInputElement|HTMLTextAreaElement} field
+ * @returns {void}
  */
-const getContactFormError = (form) => {
-  const name = form.elements.name.value.trim();
-  const email = form.elements.email.value.trim();
-  const message = form.elements.message.value.trim();
+const syncFieldError = (field) => {
+  const isInvalid = field.matches(':user-invalid');
 
-  if (!name) {
-    return 'Please enter your name.';
+  field.setAttribute('aria-invalid', String(isInvalid));
+
+  if (isInvalid) {
+    field.setAttribute('aria-describedby', field.dataset.error);
+  } else {
+    field.removeAttribute('aria-describedby');
   }
-
-  if (!email || !form.elements.email.checkValidity()) {
-    return 'Please enter a valid email address.';
-  }
-
-  if (message.length < CONTACT_MESSAGE_MIN_LENGTH) {
-    return 'Please enter a message.';
-  }
-
-  if (message.length > CONTACT_MESSAGE_MAX_LENGTH) {
-    return `Please keep your message under ${CONTACT_MESSAGE_MAX_LENGTH} characters.`;
-  }
-
-  return null;
 };
+
+contactFormFields.forEach((field) => {
+  syncFieldError(field);
+
+  field.addEventListener('blur', () => syncFieldError(field));
+  field.addEventListener('input', () => {
+    // `required` and `minlength` accept spaces, so treat those as empty
+    const isBlank = field.value !== '' && field.value.trim() === '';
+
+    field.setCustomValidity(isBlank ? 'Please fill in this field.' : '');
+    syncFieldError(field);
+  });
+});
 
 contactForm?.addEventListener('input', () => {
   if (contactFormStatus?.classList.contains('is-error')) {
-    setContactFormStatus('', false);
+    setContactFormStatus('');
   }
+});
+
+// `:user-invalid` clears only after the reset event
+contactForm?.addEventListener('reset', () => {
+  setTimeout(() => contactFormFields.forEach(syncFieldError));
 });
 
 contactForm?.addEventListener('submit', (event) => {
   event.preventDefault();
 
-  const validationError = getContactFormError(contactForm);
-
-  if (validationError) {
-    setContactFormStatus(validationError, true);
+  if (!contactForm.checkValidity()) {
+    contactFormFields.forEach(syncFieldError);
+    contactFormFields.find((field) => !field.validity.valid)?.focus();
     return;
   }
 
@@ -699,12 +662,12 @@ contactForm?.addEventListener('submit', (event) => {
     contactFormSubmit.disabled = true;
   }
 
-  setContactFormStatus('Sending...', false);
+  setContactFormStatus('Sending...');
 
   emailjs
     .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, contactForm)
     .then(() => {
-      setContactFormStatus("Thanks! I'll get back to you soon.", false);
+      setContactFormStatus("Thanks! I'll get back to you soon.");
       contactForm.reset();
     })
     .catch(() => {

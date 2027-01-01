@@ -154,10 +154,18 @@ h3 {
   transform: rotate(-8deg) scale(1.04);
 }
 
+/* A popover on narrow screens; these reset its default box when inline */
 .navigation {
+  position: static;
   display: flex;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
   align-items: center;
   gap: 2rem;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
 .navigation-link {
@@ -179,7 +187,8 @@ h3 {
   }
 
   .navigation-link:hover::after,
-  .navigation-link:focus-visible::after {
+  .navigation-link:focus-visible::after,
+  .navigation-link[aria-current]::after {
     width: 100%;
   }
 }
@@ -198,16 +207,17 @@ h3 {
   height: 22px;
 }
 
+.site-header:not(:has(.navigation:popover-open)) .icon-close,
+.site-header:has(.navigation:popover-open) .icon-menu {
+  display: none;
+}
+
 .icon {
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
   flex-shrink: 0;
-}
-
-.icon[hidden] {
-  display: none;
 }
 
 .hero__actions {
@@ -311,6 +321,8 @@ h3 {
 }
 
 .brand-carousel {
+  --carousel-gap: clamp(2.5rem, 5vw, 4.5rem);
+
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -320,13 +332,32 @@ h3 {
   display: flex;
   width: max-content;
   align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: var(--carousel-gap);
   animation: brand-carousel-scroll 34s linear infinite;
 }
 
 .brand-carousel:hover .brand-carousel__track,
-.brand-carousel:focus-within .brand-carousel__track {
+.brand-carousel.is-paused .brand-carousel__track {
   animation-play-state: paused;
+}
+
+.brand-carousel-toggle {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  margin: 1rem auto 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brand-carousel:not(.is-paused) + .brand-carousel-toggle .icon-play,
+.brand-carousel.is-paused + .brand-carousel-toggle .icon-pause {
+  display: none;
 }
 
 .brand-carousel__item {
@@ -359,7 +390,8 @@ h3 {
   }
 
   to {
-    transform: translateX(-50%);
+    /* One full set of logos, including the gap after it */
+    transform: translateX(calc(-50% - var(--carousel-gap) / 2));
   }
 }
 
@@ -480,6 +512,7 @@ h3 {
 .video-card video {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 9/16;
   object-fit: cover;
   background: #ddd;
@@ -580,54 +613,49 @@ h3 {
   cursor: pointer;
 }
 
+/* The padding makes room for the buttons that overlap the photo's edges */
 .lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+  max-width: none;
+  max-height: none;
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  overscroll-behavior: contain;
+}
+
+.lightbox::backdrop {
+  overflow: hidden;
   background: rgba(37, 33, 31, 0.92);
+  overscroll-behavior: contain;
+}
+
+.lightbox,
+.lightbox::backdrop {
   opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
   transition:
     opacity var(--transition),
-    visibility var(--transition);
+    /* Keep allow-discrete in the shorthand: the build moves a separate
+       transition-behavior above it, which resets it */
+    display var(--transition) allow-discrete,
+    overlay var(--transition) allow-discrete;
 }
 
-.lightbox.is-open {
+.lightbox[open],
+.lightbox[open]::backdrop {
   opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
 
-.lightbox__backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.lightbox__dialog {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(90vw, 670px);
-  height: min(80vh, 780px);
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .lightbox__image {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: min(90vw, 670px);
+  height: min(80vh, 780px);
   object-fit: cover;
   border-radius: var(--radius-medium);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
 .lightbox__close,
@@ -653,12 +681,12 @@ h3 {
 }
 
 .lightbox__close {
-  top: -14px;
-  right: -14px;
+  top: 6px;
+  right: 6px;
 }
 
 .lightbox__prev {
-  left: -14px;
+  left: 6px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -672,7 +700,7 @@ h3 {
 }
 
 .lightbox__next {
-  right: -14px;
+  right: 6px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -844,39 +872,47 @@ h3 {
 .faq__marker {
   flex-shrink: 0;
   color: currentColor;
-  transition: transform 300ms ease;
 }
 
-.faq__list summary:has(+ .faq__answer.is-open) .faq__marker {
-  transform: rotate(90deg);
+.faq__list details[open]:not(.is-closing) .faq__marker {
+  rotate: 90deg;
+}
+
+/* The answer sits in ::details-content, which the browser hides when closed
+   (still findable with Cmd+F). A 0fr to 1fr grid row animates its height. */
+.faq__list details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.faq__list details[open]:not(.is-closing)::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .faq__answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  padding-bottom: 0;
-  transition:
-    grid-template-rows 350ms ease,
-    padding-bottom 350ms ease;
-}
-
-.faq__answer.is-open {
-  grid-template-rows: 1fr;
-  padding-bottom: 1.5rem;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .faq__answer > p {
   max-width: 700px;
   margin: 0;
+  padding-bottom: 1.5rem;
   color: var(--color-muted);
-  overflow: hidden;
-  min-height: 0;
-  opacity: 0;
-  transition: opacity 250ms ease;
 }
 
-.faq__answer.is-open > p {
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .faq__marker {
+    transition: rotate 300ms ease;
+  }
+
+  .faq__list details::details-content {
+    transition:
+      grid-template-rows 350ms ease,
+      opacity 250ms ease;
+  }
 }
 
 .contact {
@@ -929,12 +965,15 @@ h3 {
 }
 
 .contact-form {
+  --form-gap: 2rem;
+
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--form-gap);
 }
 
 .contact-form__field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -970,6 +1009,27 @@ h3 {
   outline: none;
 }
 
+.contact-form__field :user-invalid {
+  border-color: var(--color-surface);
+  box-shadow: inset 4px 0 0 var(--color-surface);
+}
+
+/* Sits in the gap below the field, so showing it doesn't move the button
+   away from under a click. */
+.contact-form__error {
+  position: absolute;
+  top: 100%;
+  display: none;
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+:user-invalid + .contact-form__error {
+  display: block;
+}
+
 .contact-form__submit {
   align-self: flex-start;
 }
@@ -980,19 +1040,29 @@ h3 {
   pointer-events: none;
 }
 
+/* Always rendered, so screen readers announce changes; while empty, the
+   negative margin cancels the form's gap. */
 .contact-form__status {
-  margin: 0;
-  max-height: 0;
+  margin: calc(var(--form-gap) * -1) 0 0;
+  block-size: 0;
   opacity: 0;
   overflow: hidden;
-  transition:
-    max-height 250ms ease,
-    opacity 250ms ease;
+  interpolate-size: allow-keywords;
 }
 
 .contact-form__status.is-visible {
-  max-height: 3rem;
+  margin-top: 0;
+  block-size: auto;
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-form__status.is-visible {
+    transition:
+      margin-top 250ms ease,
+      block-size 250ms ease,
+      opacity 250ms ease;
+  }
 }
 
 .contact-form__status.is-error {
@@ -1088,12 +1158,14 @@ h3 {
     justify-content: center;
   }
 
+  /* In the top layer, so placed from the viewport: right under the header */
   .navigation {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
+    position: fixed;
+    inset: calc(var(--header-height) + 1px) 0 auto;
     display: none;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
@@ -1102,7 +1174,7 @@ h3 {
     background: var(--color-background);
   }
 
-  .navigation.is-open {
+  .navigation:popover-open {
     display: flex;
   }
 
@@ -1111,22 +1183,16 @@ h3 {
     padding: 0.9rem;
   }
 
-  .lightbox {
-    padding: 1rem;
-  }
-
-  .lightbox__dialog {
-    width: auto;
-    height: auto;
-    max-width: 90vw;
-    max-height: 90vh;
+  .navigation-link[aria-current] {
+    color: var(--color-text-accent);
+    font-weight: 600;
   }
 
   .lightbox__image {
     width: auto;
     height: auto;
-    max-width: 90vw;
-    max-height: 90vh;
+    max-width: min(90vw, 100vw - 2.5rem);
+    max-height: min(90vh, 100dvh - 2.5rem);
     object-fit: contain;
   }
 
@@ -1137,16 +1203,16 @@ h3 {
   }
 
   .lightbox__close {
-    top: -10px;
-    right: -10px;
+    top: 10px;
+    right: 10px;
   }
 
   .lightbox__prev {
-    left: -10px;
+    left: 10px;
   }
 
   .lightbox__next {
-    right: -10px;
+    right: 10px;
   }
 
   .hero {
@@ -1405,6 +1471,10 @@ h3 {
     overflow-x: auto;
   }
 
+  .brand-carousel-toggle {
+    display: none;
+  }
+
   .hero__content {
     animation: none;
   }
@@ -1417,17 +1487,5 @@ h3 {
 
   .card--enter {
     animation: none;
-  }
-
-  .faq__answer {
-    transition: none;
-  }
-
-  .faq__answer > p {
-    transition: none;
-  }
-
-  .faq__marker {
-    transition: none;
   }
 }

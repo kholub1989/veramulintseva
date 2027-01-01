@@ -59,16 +59,16 @@
       <a class="site-logo" href="/" aria-label="Vera Mulintseva home">
         <img src="/images/vm-logo.webp" alt="Vera Mulintseva Logo" width="64" height="64" />
       </a>
-      <button class="navigation-toggle" type="button" aria-label="Open navigation" aria-expanded="false"
-        aria-controls="primary-navigation">
+      <button class="navigation-toggle" type="button" aria-label="Navigation menu"
+        popovertarget="primary-navigation">
         <svg class="icon icon-menu" width="24" height="24" aria-hidden="true">
           <use href="/icons/sprite.svg#icon-menu" />
         </svg>
-        <svg class="icon icon-close" width="24" height="24" aria-hidden="true" hidden>
+        <svg class="icon icon-close" width="24" height="24" aria-hidden="true">
           <use href="/icons/sprite.svg#icon-close" />
         </svg>
       </button>
-      <nav class="navigation" id="primary-navigation" aria-label="Primary navigation">
+      <nav class="navigation" id="primary-navigation" aria-label="Primary navigation" popover>
         <a class="navigation-link" href="#top">Home</a>
         <a class="navigation-link" href="#portfolio">Portfolio</a>
         <a class="navigation-link" href="#about">About</a>
@@ -125,7 +125,7 @@
             <img class="hero__image" src="/images/hero/vera-portrait.webp"
               srcset="/images/hero/vera-portrait-mobile.webp 650w, /images/hero/vera-portrait-tablet.webp 800w, /images/hero/vera-portrait.webp 1532w"
               sizes="(max-width: 680px) 90vw, (max-width: 1100px) 580px, 620px" alt="Vera Mulintseva Portrait"
-              loading="eager" fetchpriority="high" />
+              width="1532" height="2298" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -196,6 +196,15 @@
             </div>
           </div>
         </div>
+
+        <button class="brand-carousel-toggle" type="button" aria-label="Pause brand logos" data-carousel-toggle>
+          <svg class="icon icon-pause" width="24" height="24" aria-hidden="true">
+            <use href="/icons/sprite.svg#icon-pause" />
+          </svg>
+          <svg class="icon icon-play" width="24" height="24" aria-hidden="true">
+            <use href="/icons/sprite.svg#icon-play" />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -240,7 +249,7 @@
         <div class="video-grid">
           <!-- cms:videos:start -->
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/belt-running.webp" aria-label="Running belt essentials video">
               <source src="/videos/belt-running.mp4" type="video/mp4" />
             </video>
@@ -252,7 +261,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/cocobana-running.webp" aria-label="Cocobana running hydration video">
               <source src="/videos/cocobana-running.mp4" type="video/mp4" />
             </video>
@@ -264,7 +273,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/invinciblesupps-orange-mango.webp" aria-label="Invincible Supps orange mango supplement video">
               <source src="/videos/invinciblesupps-orange-mango.mp4" type="video/mp4" />
             </video>
@@ -276,7 +285,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/magnesium-running.webp" aria-label="Magnesium body spray running video">
               <source src="/videos/magnesium-running.mp4" type="video/mp4" />
             </video>
@@ -288,7 +297,7 @@
           </article>
 
           <article class="video-card" data-category="travel">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/reel-luxury-escapes.webp" aria-label="Luxury Escapes 2 travel season reel">
               <source src="/videos/reel-luxury-escapes.mp4" type="video/mp4" />
             </video>
@@ -300,7 +309,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/nadplus-supplement.webp" aria-label="NAD+ supplement wellness video">
               <source src="/videos/nadplus-supplement.mp4" type="video/mp4" />
             </video>
@@ -312,7 +321,7 @@
           </article>
 
           <article class="video-card" data-category="travel">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/luxury-escapes.webp" aria-label="Luxury Escapes travel storytelling video">
               <source src="/videos/luxury-escapes.mp4" type="video/mp4" />
             </video>
@@ -324,7 +333,7 @@
           </article>
 
           <article class="video-card" data-category="product">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/levis.webp" aria-label="Levi's Product Detail Showcase">
               <source src="/videos/levis.mp4" type="video/mp4" />
             </video>
@@ -336,7 +345,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/morning-routine.webp" aria-label="UOOA Clean Lash Line – Skincare Product Demo">
               <source src="/videos/morning-routine.mp4" type="video/mp4" />
             </video>
@@ -348,7 +357,7 @@
           </article>
 
           <article class="video-card" data-category="product">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/orahealth-antacid-melts.webp" aria-label="OraHealth antacid melts product demonstration">
               <source src="/videos/orahealth-antacid-melts.mp4" type="video/mp4" />
             </video>
@@ -360,7 +369,7 @@
           </article>
 
           <article class="video-card" data-category="product">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/ordinary.webp" aria-label="The Ordinary skincare">
               <source src="/videos/ordinary.mp4" type="video/mp4" />
             </video>
@@ -372,7 +381,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/orzax.webp" aria-label="Orzax Wellness Product Storytelling">
               <source src="/videos/orzax.mp4" type="video/mp4" />
             </video>
@@ -384,7 +393,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/shower-routine.webp" aria-label="Shower routine wellness video">
               <source src="/videos/shower-routine.mp4" type="video/mp4" />
             </video>
@@ -396,7 +405,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/skratch.webp" aria-label="Skratch hydration running video">
               <source src="/videos/skratch.mp4" type="video/mp4" />
             </video>
@@ -408,7 +417,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/protein-bar.webp" aria-label="Protein bar running video">
               <source src="/videos/protein-bar.mp4" type="video/mp4" />
             </video>
@@ -420,7 +429,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/magnezia-gel.webp" aria-label="Magnezia gel running video">
               <source src="/videos/magnezia-gel.mp4" type="video/mp4" />
             </video>
@@ -432,7 +441,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/super-pill.webp" aria-label="Super Pill supplement product video">
               <source src="/videos/super-pill.mp4" type="video/mp4" />
             </video>
@@ -444,7 +453,7 @@
           </article>
 
           <article class="video-card" data-category="beauty-wellness">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/tensi-cream.webp" aria-label="Tensi cream skincare product video">
               <source src="/videos/tensi-cream.mp4" type="video/mp4" />
             </video>
@@ -456,7 +465,7 @@
           </article>
 
           <article class="video-card" data-category="running">
-            <video class="portfolio-video" controls muted loop playsinline preload="none"
+            <video class="portfolio-video" controls muted loop playsinline preload="none" width="720" height="1280"
               data-poster="/images/video-posters/wigwam.webp" aria-label="Wigwam running product campaign">
               <source src="/videos/wigwam.mp4" type="video/mp4" />
             </video>
@@ -839,17 +848,23 @@
         <form class="contact-form" id="contact-form" novalidate>
           <div class="contact-form__field">
             <label for="contact-name">Name</label>
-            <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Full name" required />
+            <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Full name" required
+              data-error="contact-name-error" />
+            <p class="contact-form__error" id="contact-name-error">Please enter your name.</p>
           </div>
 
           <div class="contact-form__field">
             <label for="contact-email">Email</label>
-            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Email address" required />
+            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Email address" required
+              data-error="contact-email-error" />
+            <p class="contact-form__error" id="contact-email-error">Please enter a valid email address.</p>
           </div>
 
           <div class="contact-form__field">
             <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="6" placeholder="Tell me about your brand, product, and campaign." minlength="20" maxlength="2000" required></textarea>
+            <textarea id="contact-message" name="message" rows="6" placeholder="Tell me about your brand, product, and campaign." minlength="2" maxlength="2000" required
+              data-error="contact-message-error"></textarea>
+            <p class="contact-form__error" id="contact-message-error">Please enter a message.</p>
           </div>
 
           <button type="submit" class="button button--primary contact-form__submit">
@@ -859,7 +874,7 @@
             </svg>
           </button>
 
-          <p class="contact-form__status" data-contact-form-status role="status" aria-live="polite" hidden></p>
+          <p class="contact-form__status" data-contact-form-status role="status"></p>
         </form>
       </div>
     </section>
@@ -868,34 +883,33 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <a class="site-logo" href="#top" aria-label="Back to top">
-        <img src="/images/vm-logo2.webp" alt="Vera Mulintseva Logo" width="64" height="64" />
+        <img src="/images/vm-logo2.webp" alt="Vera Mulintseva Logo" width="64" height="64" loading="lazy" decoding="async" />
       </a>
 
       <p>© <span data-current-year></span> Vera Mulintseva</p>
     </div>
   </footer>
 
-  <div class="lightbox" id="photo-lightbox" aria-hidden="true" hidden>
-    <button type="button" class="lightbox__backdrop" data-lightbox-close aria-label="Close preview"></button>
-    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Photo preview">
-      <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close preview">
+  <dialog class="lightbox" id="photo-lightbox" closedby="any" aria-label="Photo preview">
+    <form method="dialog">
+      <button class="lightbox__close" aria-label="Close preview">
         <svg class="icon" width="24" height="24" aria-hidden="true">
           <use href="/icons/sprite.svg#icon-close" />
         </svg>
       </button>
-      <button type="button" class="lightbox__nav lightbox__prev" data-lightbox-prev aria-label="Previous photo">
-        <svg class="icon" width="24" height="24" aria-hidden="true">
-          <use href="/icons/sprite.svg#icon-arrow-right" />
-        </svg>
-      </button>
-      <img class="lightbox__image" src="" alt="">
-      <button type="button" class="lightbox__nav lightbox__next" data-lightbox-next aria-label="Next photo">
-        <svg class="icon" width="24" height="24" aria-hidden="true">
-          <use href="/icons/sprite.svg#icon-arrow-right" />
-        </svg>
-      </button>
-    </div>
-  </div>
+    </form>
+    <button type="button" class="lightbox__nav lightbox__prev" data-lightbox-prev aria-label="Previous photo">
+      <svg class="icon" width="24" height="24" aria-hidden="true">
+        <use href="/icons/sprite.svg#icon-arrow-right" />
+      </svg>
+    </button>
+    <img class="lightbox__image" alt="">
+    <button type="button" class="lightbox__nav lightbox__next" data-lightbox-next aria-label="Next photo">
+      <svg class="icon" width="24" height="24" aria-hidden="true">
+        <use href="/icons/sprite.svg#icon-arrow-right" />
+      </svg>
+    </button>
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>

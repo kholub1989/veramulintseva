@@ -11,6 +11,10 @@ const ROOT_URL = new URL('../', import.meta.url);
 const INDEX_PATH = fileURLToPath(new URL('index.html', ROOT_URL));
 const CONTENT_DIR = new URL('content/', ROOT_URL);
 
+/** Spec of every compressed video; reserves the space before it loads. */
+const VIDEO_WIDTH = 720;
+const VIDEO_HEIGHT = 1280;
+
 const PHOTO_SIZES = '(max-width: 900px) 50vw, 440px';
 const PHOTO_SHAPES = ['portrait', 'square'];
 const DEFAULT_PHOTO_SHAPE = 'portrait';
@@ -173,7 +177,7 @@ const renderVideos = (videos, categoryIds) => {
 
       return [
         `${INDENT.item}<article class="video-card" data-category="${escapeHtml(video.category)}">`,
-        `${INDENT.child}<video class="portfolio-video" controls muted loop playsinline preload="none"`,
+        `${INDENT.child}<video class="portfolio-video" controls muted loop playsinline preload="none" width="${VIDEO_WIDTH}" height="${VIDEO_HEIGHT}"`,
         `${INDENT.grandchild}${poster.trim()} aria-label="${escapeHtml(ariaLabel)}">`,
         `${INDENT.grandchild}<source src="${escapeHtml(video.media.video)}" type="video/mp4" />`,
         `${INDENT.child}</video>`,
