@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "category": "running",
+      "title": "Namio",
+      "subtitle": "Running & Music App",
+      "ariaLabel": "Running & Music App",
+      "media": {
+        "video": "/videos/namio-revised-mp4.mp4",
+        "poster": "/images/video-posters/namio-revised-mp4.webp"
+      }
+    },
+    {
       "title": "SPIbelt",
       "subtitle": "Showcase",
       "category": "running",
