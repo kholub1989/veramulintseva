@@ -25,3 +25,4 @@ dist-ssr
 asset-backups
 .nvmrc
 CLAUDE.md
+.claude/
