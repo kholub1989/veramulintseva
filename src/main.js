@@ -658,6 +658,12 @@ const contactFormSubmit = contactForm?.querySelector(
   '.contact-form__submit',
 );
 
+const contactFormTrap = contactForm?.querySelector(
+  '[data-contact-form-trap]',
+);
+
+const CONTACT_FORM_SUCCESS_MESSAGE = "Thanks! I'll get back to you soon.";
+
 const contactFormFields = [
   ...(contactForm?.querySelectorAll('[data-error]') ?? []),
 ];
@@ -732,6 +738,13 @@ contactForm?.addEventListener('submit', (event) => {
     return;
   }
 
+  // Only bots fill in the hidden field: show success, so they don't try again
+  if (contactFormTrap?.value) {
+    setContactFormStatus(CONTACT_FORM_SUCCESS_MESSAGE);
+    contactForm.reset();
+    return;
+  }
+
   if (contactFormSubmit) {
     contactFormSubmit.disabled = true;
   }
@@ -741,7 +754,7 @@ contactForm?.addEventListener('submit', (event) => {
   emailjs
     .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, contactForm)
     .then(() => {
-      setContactFormStatus("Thanks! I'll get back to you soon.");
+      setContactFormStatus(CONTACT_FORM_SUCCESS_MESSAGE);
       contactForm.reset();
     })
     .catch(() => {

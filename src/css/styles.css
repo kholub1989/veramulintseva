@@ -1105,6 +1105,15 @@ h3 {
   display: block;
 }
 
+/* Clipped instead of display: none, which some bots check for */
+.contact-form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .contact-form__submit {
   align-self: flex-start;
 }
