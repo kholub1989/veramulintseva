@@ -14,6 +14,11 @@
     'image/jpeg': 'jpg',
     'video/mp4': 'mp4',
   };
+  const HASH_LENGTH = 8;
+
+  /* STATE */
+  // Folder + content hash -> file name, for the files saved since the page opened
+  const savedFileNames = new Map();
 
   /* HELPERS */
 
@@ -128,6 +133,42 @@
   };
 
   /**
+   * @param {Blob} blob
+   * @returns {Promise<string>} Short hash of the content, e.g. "3fa94c1e".
+   */
+  const hashBlob = async (blob) => {
+    const digest = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+
+    return [...new Uint8Array(digest)]
+      .map((byte) => byte.toString(16).padStart(2, '0'))
+      .join('')
+      .slice(0, HASH_LENGTH);
+  };
+
+  /**
+   * Adds the content hash to the name, so a second "final.mp4" doesn't
+   * overwrite the first one or show a browser's cached copy of it.
+   *
+   * Identical files must share one name: Decap keeps a single draft file per
+   * content, so a second name would point to a file that is never published.
+   *
+   * @param {Blob} blob
+   * @param {string} baseName
+   * @param {string} folder
+   * @returns {Promise<string>} e.g. "final-3fa94c1e.mp4".
+   */
+  const createFileName = async (blob, baseName, folder) => {
+    const hash = await hashBlob(blob);
+    const key = `${folder}/${hash}`;
+
+    if (!savedFileNames.has(key)) {
+      savedFileNames.set(key, `${baseName}-${hash}.${getExtension(blob.type)}`);
+    }
+
+    return savedFileNames.get(key);
+  };
+
+  /**
    * Saves a processed file into the entry's draft media. Decap commits it
    * together with the entry when Vera clicks "Publish".
    *
@@ -139,19 +180,20 @@
    * @param {Blob} blob
    * @param {string} baseName - Name without extension, already slugged.
    * @param {object} fileField - Immutable field config with the folders.
-   * @returns {Promise<string>} The public path to store, e.g. "/videos/x.mp4".
+   * @returns {Promise<string>} The public path to store, e.g. "/videos/x-3fa94c1e.mp4".
    */
   const saveFile = async (props, blob, baseName, fileField) => {
     if (typeof props?.onPersistMedia !== 'function') {
       throw new Error('Decap media saving is unavailable.');
     }
 
-    const fileName = `${baseName}.${getExtension(blob.type)}`;
+    const folder = fileField.get('public_folder').replace(/\/$/, '');
+    const fileName = await createFileName(blob, baseName, folder);
     const file = new File([blob], fileName, { type: blob.type });
 
     await props.onPersistMedia(file, { field: fileField });
 
-    return `${fileField.get('public_folder').replace(/\/$/, '')}/${fileName}`;
+    return `${folder}/${fileName}`;
   };
 
   /**

@@ -304,9 +304,7 @@
         const videoPath = newVideo
           ? await saveFile(this.props, newVideo.blob, baseName, getFileField(this.props, 'video'))
           : currentVideo;
-        // A new name for a changed poster avoids overwriting (and browsers caching) the old one.
-        const posterName = newVideo ? baseName : `${baseName}-${Date.now().toString(36)}`;
-        const posterPath = await saveFile(this.props, posterBlob, posterName, getFileField(this.props, 'poster'));
+        const posterPath = await saveFile(this.props, posterBlob, baseName, getFileField(this.props, 'poster'));
 
         this.props.onChange(
           toImmutableMap(this.props, { video: videoPath, poster: posterPath }),
