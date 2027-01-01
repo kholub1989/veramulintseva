@@ -8,7 +8,7 @@ Vera Mulintseva is a UGC creator and runner based in New York City, working in E
 
 - [Homepage](https://www.veramulintseva.com/): Single-page portfolio site containing all sections below.
 - [Portfolio](https://www.veramulintseva.com/#portfolio): Featured UGC video work across beauty & wellness, running, product, and travel categories, with brands such as Clarins, Shiseido, Murad, Levi's, The Ordinary, Wigwam, Skratch Labs, and Luxury Escapes.
-- [Photography](https://www.veramulintseva.com/#about): Product and lifestyle photography samples.
+- [Photography](https://www.veramulintseva.com/#photography): Product and lifestyle photography samples.
 - [About](https://www.veramulintseva.com/#about): Background and content capabilities.
 - [Services](https://www.veramulintseva.com/#services): UGC videos, paid social content, organic social content, product photography.
 - [Process](https://www.veramulintseva.com/#process): Brief, concept, filming, editing, review, delivery workflow.
