@@ -5,6 +5,80 @@ const reducedMotionQuery = window.matchMedia(
   '(prefers-reduced-motion: reduce)',
 );
 
+// Color scheme. The color-scheme meta tag holds the current choice and CSS reads
+// it; an inline script in index.html applies the saved one before first paint.
+const COLOR_SCHEME_STORAGE_KEY = 'color-scheme';
+// Same values as --color-background in styles.css
+const TOOLBAR_COLORS = { light: '#f8f5f1', dark: '#1a1715' };
+
+const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const toolbarColorMetas = document.querySelectorAll('meta[name="theme-color"]');
+
+/**
+ * @param {string|null|undefined} value
+ * @returns {'light'|'dark'|null} The value if it's a forced scheme, or null to
+ *   follow the system.
+ */
+const parseColorScheme = (value) => {
+  return value === 'light' || value === 'dark' ? value : null;
+};
+
+/**
+ * @param {'light'|'dark'|null} scheme - Forced scheme, or null to follow the
+ *   system.
+ * @returns {void}
+ */
+const applyColorScheme = (scheme) => {
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = scheme ?? 'light dark';
+  }
+
+  toolbarColorMetas.forEach((meta) => {
+    const systemScheme = meta.media.includes('dark') ? 'dark' : 'light';
+
+    meta.content = TOOLBAR_COLORS[scheme ?? systemScheme];
+  });
+};
+
+/**
+ * Switches to the opposite of what is on screen. A choice that matches the
+ * system isn't saved, so the site follows the system again.
+ *
+ * @returns {void}
+ */
+const toggleColorScheme = () => {
+  const systemScheme = darkSchemeQuery.matches ? 'dark' : 'light';
+  const shownScheme = parseColorScheme(colorSchemeMeta?.content) ?? systemScheme;
+  const nextScheme = shownScheme === 'dark' ? 'light' : 'dark';
+  const forcedScheme = nextScheme === systemScheme ? null : nextScheme;
+
+  applyColorScheme(forcedScheme);
+
+  try {
+    if (forcedScheme) {
+      localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, forcedScheme);
+    } else {
+      localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
+    }
+  } catch {
+    // Storage is blocked: the choice lasts until the page is closed
+  }
+};
+
+applyColorScheme(parseColorScheme(colorSchemeMeta?.content));
+
+document
+  .querySelector('[data-theme-toggle]')
+  ?.addEventListener('click', toggleColorScheme);
+
+// Keeps other open tabs in sync (the key is null when storage is cleared)
+window.addEventListener('storage', ({ key, newValue }) => {
+  if (key === COLOR_SCHEME_STORAGE_KEY || key === null) {
+    applyColorScheme(parseColorScheme(newValue));
+  }
+});
+
 // Mobile navigation (opening, Esc and click-outside are native popover behavior)
 const navigation = document.querySelector('.navigation');
 const navigationLinks = [

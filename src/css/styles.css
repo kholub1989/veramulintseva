@@ -1,14 +1,29 @@
 :root {
-  --color-background: #f8f5f1;
-  --color-surface: #ffffff;
-  --color-warm: #eee2d6;
-  --color-text: #25211f;
-  --color-text-accent: #825743;
-  --color-muted: #68605a;
-  --color-border: rgba(37, 33, 31, 0.14);
-  --color-dark: #25211f;
+  color-scheme: light dark;
+
+  --color-background: light-dark(#f8f5f1, #1a1715);
+  --color-header: light-dark(rgba(248, 245, 241, 0.92), rgba(26, 23, 21, 0.92));
+  --color-surface: light-dark(#ffffff, #25211f);
+  --color-warm: light-dark(#eee2d6, #2b2420);
+  --color-text: light-dark(#25211f, #f3ece4);
+  --color-text-accent: light-dark(#825743, #d3a38b);
+  --color-muted: light-dark(#68605a, #b5aaa1);
+  --color-card-muted: light-dark(#777, #b5aaa1);
+  --color-border: light-dark(rgba(37, 33, 31, 0.14), rgba(248, 245, 241, 0.16));
+  --color-border-strong: light-dark(rgba(37, 33, 31, 0.3), rgba(248, 245, 241, 0.3));
+  --color-dark: light-dark(#25211f, #120f0e);
   --color-dark-text: #f8f5f1;
-  --color-accent: #956751;
+  --color-accent: light-dark(#956751, #7d5341);
+  --color-on-accent: #ffffff;
+  --color-indicator: light-dark(#956751, #d3a38b);
+  --color-video-placeholder: light-dark(#ddd, #37302c);
+  --color-photo-placeholder: light-dark(#f2f0ec, #37302c);
+  --color-hero-circle: light-dark(rgba(230, 213, 197, 0.44), rgba(230, 213, 197, 0.08));
+
+  /* For what light-dark() can't switch: filters, images and visibility */
+  --is-dark: 0;
+  --display-in-light: block;
+  --display-in-dark: none;
 
   --font-display: Georgia, 'Times New Roman', serif;
   --font-body:
@@ -23,6 +38,27 @@
   --radius-large: 24px;
 
   --transition: 180ms ease;
+}
+
+/* The header button writes the visitor's choice to the color-scheme meta tag */
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+
+  --is-dark: 1;
+  --display-in-light: none;
+  --display-in-dark: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --is-dark: 1;
+    --display-in-light: none;
+    --display-in-dark: block;
+  }
 }
 
 *,
@@ -44,7 +80,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-body,
 button,
 input,
 textarea {
@@ -123,7 +158,7 @@ h3 {
   z-index: 100;
   top: 0;
   border-bottom: 1px solid var(--color-border);
-  background: rgba(248, 245, 241, 0.92);
+  background: var(--color-header);
   backdrop-filter: blur(16px);
 }
 
@@ -148,6 +183,10 @@ h3 {
   transition:
     transform .35s ease,
     opacity .35s ease;
+}
+
+.site-header .site-logo img {
+  filter: invert(var(--is-dark));
 }
 
 .site-logo:hover img {
@@ -175,6 +214,14 @@ h3 {
 }
 
 @media (min-width: 681px) {
+  .navigation {
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    margin-left: 1rem;
+  }
+
   .navigation-link::after {
     content: '';
     position: absolute;
@@ -182,7 +229,7 @@ h3 {
     bottom: -4px;
     width: 0;
     height: 1px;
-    background: var(--color-accent);
+    background: var(--color-indicator);
     transition: width 0.3s ease;
   }
 
@@ -193,18 +240,40 @@ h3 {
   }
 }
 
-.navigation-toggle {
-  display: none;
+.navigation-toggle,
+.theme-toggle {
+  display: flex;
   width: 44px;
   height: 44px;
   padding: 0;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
 }
 
-.navigation-toggle .icon {
+.navigation-toggle .icon,
+.theme-toggle .icon {
   width: 22px;
   height: 22px;
+}
+
+.theme-toggle {
+  cursor: pointer;
+}
+
+@media (min-width: 681px) {
+  .navigation-toggle {
+    display: none;
+  }
+}
+
+.theme-toggle .icon-moon {
+  display: var(--display-in-light);
+}
+
+.theme-toggle .icon-sun {
+  display: var(--display-in-dark);
 }
 
 .site-header:not(:has(.navigation:popover-open)) .icon-close,
@@ -372,7 +441,7 @@ h3 {
   width: auto;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(100%);
+  filter: grayscale(1) invert(var(--is-dark));
   opacity: 0.6;
   transition:
     opacity var(--transition),
@@ -380,7 +449,8 @@ h3 {
 }
 
 .brand-carousel__item img:hover {
-  filter: grayscale(0%);
+  /* Stays gray in dark mode, where inverting would change brand colors */
+  filter: grayscale(var(--is-dark)) invert(var(--is-dark));
   opacity: 1;
 }
 
@@ -458,8 +528,12 @@ h3 {
   border: 1px solid var(--color-text);
   border-radius: 100px;
   appearance: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2325211f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
-    right 1.25rem center / 12px 8px no-repeat;
+  /* One arrow per color scheme; the other one gets no width */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2325211f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+      right 1.25rem center / calc(12px * (1 - var(--is-dark))) 8px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f3ece4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+      right 1.25rem center / calc(12px * var(--is-dark)) 8px no-repeat;
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
@@ -467,7 +541,7 @@ h3 {
 }
 
 .filter-select:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-indicator);
   outline-offset: 2px;
 }
 
@@ -484,7 +558,7 @@ h3 {
 .video-card {
   overflow: hidden;
   border-radius: var(--radius-large);
-  background: white;
+  background: var(--color-surface);
   box-shadow: 0 15px 40px rgba(0, 0, 0, .06);
   transition: .35s;
 }
@@ -515,7 +589,7 @@ h3 {
   height: auto;
   aspect-ratio: 9/16;
   object-fit: cover;
-  background: #ddd;
+  background: var(--color-video-placeholder);
 }
 
 /* Show the whole reel in fullscreen instead of cropping it to the screen. */
@@ -539,7 +613,7 @@ h3 {
 }
 
 .video-card span {
-  color: #777;
+  color: var(--color-card-muted);
   font-size: .9rem;
 }
 
@@ -575,7 +649,7 @@ h3 {
   margin: 20px;
   overflow: hidden;
   border-radius: var(--radius-large);
-  background: #f2f0ec;
+  background: var(--color-photo-placeholder);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
 }
 
@@ -669,8 +743,9 @@ h3 {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text);
+  /* White in both color schemes, to stand out from the dark backdrop */
+  background: var(--color-on-accent);
+  color: var(--color-dark);
   cursor: pointer;
   transition: transform var(--transition);
 }
@@ -740,7 +815,7 @@ h3 {
 }
 
 .services .eyebrow {
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .service-grid {
@@ -815,8 +890,8 @@ h3 {
 .process-list li {
   min-height: 180px;
   padding: 1.5rem;
-  border-top: 1px solid rgba(37, 33, 31, 0.3);
-  border-right: 1px solid rgba(37, 33, 31, 0.3);
+  border-top: 1px solid var(--color-border-strong);
+  border-right: 1px solid var(--color-border-strong);
 }
 
 .process-list li:last-child {
@@ -918,7 +993,7 @@ h3 {
 .contact {
   padding-block: clamp(5rem, 10vw, 9rem);
   background: var(--color-accent);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .contact-grid {
@@ -932,12 +1007,12 @@ h3 {
 }
 
 .contact .eyebrow {
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .contact__description {
   max-width: 480px;
-  color: var(--color-surface);
+  color: var(--color-on-accent);
 }
 
 .contact-links {
@@ -949,18 +1024,18 @@ h3 {
 }
 
 .contact .button--primary {
-  background: var(--color-surface);
-  border-color: var(--color-surface);
+  background: var(--color-on-accent);
+  border-color: var(--color-on-accent);
   color: var(--color-accent);
 }
 
 .contact .button--secondary {
-  border-color: var(--color-surface);
-  color: var(--color-surface);
+  border-color: var(--color-on-accent);
+  color: var(--color-on-accent);
 }
 
 .contact .button--secondary:hover {
-  background: var(--color-surface);
+  background: var(--color-on-accent);
   color: var(--color-accent);
 }
 
@@ -990,7 +1065,7 @@ h3 {
   border: 1px solid rgba(248, 245, 241, 0.35);
   border-radius: var(--radius-small);
   background: rgba(0, 0, 0, 0.15);
-  color: var(--color-surface);
+  color: var(--color-on-accent);
   resize: vertical;
   transition:
     border-color var(--transition),
@@ -1005,13 +1080,13 @@ h3 {
 .contact-form__field input:focus-visible,
 .contact-form__field textarea:focus-visible {
   background: rgba(0, 0, 0, 0.22);
-  border-color: var(--color-surface);
+  border-color: var(--color-on-accent);
   outline: none;
 }
 
 .contact-form__field :user-invalid {
-  border-color: var(--color-surface);
-  box-shadow: inset 4px 0 0 var(--color-surface);
+  border-color: var(--color-on-accent);
+  box-shadow: inset 4px 0 0 var(--color-on-accent);
 }
 
 /* Sits in the gap below the field, so showing it doesn't move the button
@@ -1152,10 +1227,8 @@ h3 {
     --header-height: 68px;
   }
 
-  .navigation-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .theme-toggle {
+    margin-left: auto;
   }
 
   /* In the top layer, so placed from the viewport: right under the header */
@@ -1340,7 +1413,7 @@ h3 {
   width: 92%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(230, 213, 197, 0.44);
+  background: var(--color-hero-circle);
   transform: translateY(-50%);
 }
 

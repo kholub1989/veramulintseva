@@ -17,7 +17,7 @@ Use a computer with **Chrome** or **Edge**. Safari also works for videos, but ph
 5. Move the **Poster frame** slider until you see the picture you want as the thumbnail, then click **Use this video**.
 6. Click **Publish → Publish now** at the top.
 
-Your website updates about **1–2 minutes** later.
+Your website updates about **3–5 minutes** later.
 
 ## Add a photo
 
@@ -48,7 +48,13 @@ On computers the first **8 videos** show before the "Load More" button, and on p
 
 With up to 8 categories, visitors see a row of buttons. From the 9th category on, the website shows one dropdown menu instead. This happens by itself.
 
+## Remove a category
+
+1. First move its videos: click **Videos**, open each video in that category, pick another **Category**, then publish.
+2. Click **Categories**, then the **×** on the category.
+3. Publish.
+
 ## If something goes wrong
 
 - **"Couldn't compress this video"**: try Chrome, or export the video from your phone as MP4.
-- **The website didn't change**: wait 2 minutes and refresh. If it still hasn't changed, ask Krisztian.
+- **The website didn't change**: wait 5 minutes and refresh. If it still hasn't changed, ask Krisztian.

@@ -4,7 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f5f1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Applies the visitor's saved choice before the first paint, to avoid a flash
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Storage is blocked: follow the system
+    }
+  </script>
+  <meta name="theme-color" content="#f8f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1a1715" media="(prefers-color-scheme: dark)" />
   <meta name="author" content="Vera Mulintseva" />
   <meta name="description"
     content="Vera Mulintseva is a NYC-based UGC creator producing authentic content for beauty, wellness, skincare, running, travel, and lifestyle brands." />
@@ -59,6 +73,22 @@
       <a class="site-logo" href="/" aria-label="Vera Mulintseva home">
         <img src="/images/vm-logo.webp" alt="Vera Mulintseva Logo" width="64" height="64" />
       </a>
+      <nav class="navigation" id="primary-navigation" aria-label="Primary navigation" popover>
+        <a class="navigation-link" href="#top">Home</a>
+        <a class="navigation-link" href="#portfolio">Portfolio</a>
+        <a class="navigation-link" href="#about">About</a>
+        <a class="navigation-link" href="#services">Services</a>
+        <a class="navigation-link" href="#process">Process</a>
+        <a class="navigation-link" href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle>
+        <svg class="icon icon-moon" width="24" height="24" role="img" aria-label="Switch to dark theme">
+          <use href="/icons/sprite.svg?v=2#icon-moon" />
+        </svg>
+        <svg class="icon icon-sun" width="24" height="24" role="img" aria-label="Switch to light theme">
+          <use href="/icons/sprite.svg?v=2#icon-sun" />
+        </svg>
+      </button>
       <button class="navigation-toggle" type="button" aria-label="Navigation menu"
         popovertarget="primary-navigation">
         <svg class="icon icon-menu" width="24" height="24" aria-hidden="true">
@@ -68,14 +98,6 @@
           <use href="/icons/sprite.svg#icon-close" />
         </svg>
       </button>
-      <nav class="navigation" id="primary-navigation" aria-label="Primary navigation" popover>
-        <a class="navigation-link" href="#top">Home</a>
-        <a class="navigation-link" href="#portfolio">Portfolio</a>
-        <a class="navigation-link" href="#about">About</a>
-        <a class="navigation-link" href="#services">Services</a>
-        <a class="navigation-link" href="#process">Process</a>
-        <a class="navigation-link" href="#contact">Contact</a>
-      </nav>
     </div>
   </header>
 
