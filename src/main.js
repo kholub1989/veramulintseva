@@ -583,16 +583,20 @@ carouselToggle?.addEventListener('click', () => {
   );
 });
 
-// Scroll-reveal animation
+// Scroll-reveal animation. Only content still below the screen is hidden, so
+// nothing that was already painted disappears.
 const revealObserver = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) {
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+      if (!isIntersecting && boundingClientRect.top >= window.innerHeight) {
+        target.classList.add('is-waiting');
         return;
       }
 
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
+      if (isIntersecting || !target.classList.contains('is-waiting')) {
+        target.classList.remove('is-waiting');
+        revealObserver.unobserve(target);
+      }
     });
   },
   {

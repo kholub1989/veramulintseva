@@ -136,16 +136,16 @@ h3 {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
   transition:
     opacity 700ms ease,
     transform 700ms ease;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+/* Added by main.js, so the content stays visible if the script doesn't load */
+.reveal.is-waiting {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: none;
 }
 
 .container {
@@ -1561,7 +1561,8 @@ h3 {
     animation: none;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.is-waiting {
     opacity: 1;
     transform: none;
     transition: none;
