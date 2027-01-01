@@ -7,8 +7,8 @@
  */
 (() => {
   /* CONFIG */
-  // Pinned: an unpinned URL could change behavior on any release.
-  const MEDIABUNNY_URL = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs';
+  // Self-hosted mediabunny@1.66.8: a third-party CDN could read the GitHub login token.
+  const MEDIABUNNY_URL = '/admin/vendor/mediabunny/mediabunny.min.js';
 
   const VIDEO_SHORT_SIDE = 720;
   const VIDEO_BITRATE = 1_500_000;
