@@ -1,6 +1,6 @@
 # Vera Mulintseva — Portfolio Site
 
-A static single-page portfolio site for [Vera Mulintseva](https://www.veramulintseva.com/), an NYC-based UGC creator. Built with vanilla HTML/CSS/JS, bundled with [Vite](https://vitejs.dev/) — no frontend framework.
+A single-page portfolio site for [Vera Mulintseva](https://www.veramulintseva.com/), an NYC-based UGC creator. Built with vanilla HTML/CSS/JS and bundled with [Vite](https://vitejs.dev/), with no frontend framework.
 
 ## Getting started
 
@@ -13,15 +13,27 @@ npm run build     # production build to dist/
 npm run preview   # preview the production build
 ```
 
+There are no tests or linter, so check changes in the browser, in light and dark mode and at phone, tablet and desktop widths.
+
 ## Structure
 
-- `index.html` — all page content (hero, portfolio, photo grid, about, services, process, FAQ, contact), single file, no templating.
-- `src/main.js` — page behavior: mobile nav, video category filtering/pagination, lazy video/poster loading, footer year.
-- `src/css/styles.css` — single stylesheet, organized section-by-section to match `index.html`. Uses CSS custom properties in `:root` — reuse those instead of hardcoding new values.
-- `public/` — static assets (videos, images, favicons, SEO files), served as-is with root-relative paths (`/videos/...`, `/images/...`).
+- `index.html`: all page markup
+- `src/main.js`: theme toggle, navigation, lightbox, video filtering and playback, "Load More", contact form (EmailJS)
+- `src/css/styles.css`: the only stylesheet, with color and layout tokens in `:root`
+- `content/`: videos, photos and video categories as JSON
+- `scripts/sync-content.mjs`: writes `content/` into `index.html`, automatically before `dev` and `build`
+- `public/`: static files served as-is (media, favicons, SEO files, security headers, the `/admin` CMS)
 
-There's no test suite, linter, or type checker — verify changes by eye in the dev server.
+## Editing content
+
+Videos, photos and categories are edited at [/admin](https://www.veramulintseva.com/admin) (Decap CMS, GitHub login). Saving commits to `main`, so pull before working locally. See the [CMS guide](docs/vera-cms-guide.md).
+
+Don't hand-edit the `<!-- cms:... -->` regions in `index.html`: the sync script overwrites them.
+
+To use `/admin` locally without logging in, run `npx decap-server` next to `npm run dev` and open `/admin/index.html`.
 
 ## Deployment
 
-Hosted on Netlify, deploys automatically on push to `main`. Build settings live in the Netlify dashboard (no `netlify.toml` in this repo).
+Hosted on Netlify, which deploys on every push to `main`. The build command and publish folder are set in `netlify.toml`.
+
+Security headers and the Content Security Policy live in `public/_headers`. New external hosts must be added there, and editing the inline theme script in `index.html` means updating its hash.
